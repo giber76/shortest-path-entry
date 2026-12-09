@@ -22,8 +22,12 @@ INF = 1 << 62
 
 
 def main():
-    in_dir = "/input"
-    out_dir = "/output"
+    # The grader mounts the case at /input and collects /output; it also
+    # exports both paths (MAKEFUN_INPUT_DIR / MAKEFUN_OUTPUT_DIR), which
+    # under a local process-driver run point at host temp dirs instead of
+    # /input and /output -- honour the variables when they are set.
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
 
     names = os.listdir(in_dir)
     # The only file in /input; its stem is the case id.
